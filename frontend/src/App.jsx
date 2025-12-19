@@ -29,8 +29,11 @@ function App() {
     const formData = new FormData()
     formData.append('resume', file)
 
+    // Use environment variable for production, fallback to localhost for development
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3001'
+
     try {
-      const response = await fetch('http://localhost:3001/roast', {
+      const response = await fetch(`${apiUrl}/roast`, {
         method: 'POST',
         body: formData,
       })
