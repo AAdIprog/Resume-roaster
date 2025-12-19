@@ -31,6 +31,7 @@ function App() {
 
     // Use environment variable for production, fallback to localhost for development
     const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3001'
+    console.log('Attempting to roast at:', `${apiUrl}/roast`);
 
     try {
       const response = await fetch(`${apiUrl}/roast`, {
