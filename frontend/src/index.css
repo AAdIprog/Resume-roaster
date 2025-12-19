@@ -1,0 +1,221 @@
+:root {
+  --fire-orange: #FF6B35;
+  --flame-red: #E63946;
+  --smoke-gray: #4A4A4A;
+  --ember-yellow: #F7B801;
+  --ash-white: #F8F9FA;
+  --coal-black: #1D1D1D;
+  --charcoal: #2D3142;
+  --hot-pink: #FF006E;
+  --burnt-orange: #D4522A;
+
+  --bg-dark: var(--coal-black);
+  --bg-card: var(--charcoal);
+  --text-main: var(--ash-white);
+  --accent: var(--fire-orange);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image:
+    radial-gradient(circle at 50% -20%, var(--smoke-gray), transparent),
+    radial-gradient(circle at 0% 100%, var(--coal-black), transparent);
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  max-width: 800px;
+  padding: 20px;
+}
+
+.container {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 60px 40px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+  background: linear-gradient(to right, var(--fire-orange), var(--flame-red), var(--hot-pink));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  animation: shine 3s linear infinite;
+  text-shadow: 0 0 30px rgba(255, 107, 53, 0.3);
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+p.subtitle {
+  font-size: 1.1rem;
+  color: var(--ash-white);
+  opacity: 0.7;
+  margin-bottom: 40px;
+  letter-spacing: 0.5px;
+}
+
+.upload-area {
+  border: 2px dashed var(--glass-border);
+  border-radius: 16px;
+  padding: 60px 20px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.upload-area:hover {
+  background: rgba(255, 107, 53, 0.05);
+  border-color: var(--fire-orange);
+  transform: translateY(-2px);
+}
+
+.upload-icon {
+  font-size: 3rem;
+  display: block;
+  filter: drop-shadow(0 0 10px var(--fire-orange));
+}
+
+.file-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.btn {
+  background: var(--burnt-orange);
+  color: white;
+  border: none;
+  padding: 18px 50px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 40px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: 0 4px 15px rgba(212, 82, 42, 0.4);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--fire-orange);
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(255, 107, 53, 0.6);
+}
+
+.btn:disabled {
+  background: var(--smoke-gray);
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.roast-result {
+  margin-top: 50px;
+  text-align: left;
+  background: var(--coal-black);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 30px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--ash-white);
+  border-left: 4px solid var(--flame-red);
+}
+
+.roast-result h3 {
+  color: var(--ember-yellow);
+  margin-bottom: 20px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.error {
+  color: var(--flame-red);
+  margin-top: 25px;
+  font-size: 1rem;
+  background: rgba(230, 57, 70, 0.1);
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.loading-spinner {
+  margin: 30px auto;
+  border: 4px solid rgba(255, 107, 53, 0.1);
+  border-left-color: var(--fire-orange);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.file-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ember-yellow);
+}
