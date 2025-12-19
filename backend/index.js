@@ -14,6 +14,10 @@ const port = process.env.PORT || 3001;
 app.use(cors());
 app.use(express.json());
 
+app.get('/', (req, res) => {
+  res.send('Resume Roaster API is alive! 🔥 Use /roast to submit resumes.');
+});
+
 // Rate limiting: 5 requests per minute per IP
 const limiter = rateLimit({
   windowMs: 60 * 1000, // 1 minute
